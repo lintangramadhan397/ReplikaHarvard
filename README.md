@@ -4,6 +4,14 @@ Replika beranda [Harvard University](https://www.harvard.edu/) dalam **satu hala
 
 Tujuannya berlatih tiga hal: memecah halaman jadi komponen SFC, styling penuh dengan utility Tailwind (tanpa CSS komponen), dan merancang navigasi/CTA satu halaman yang jujur — setiap label link sesuai dengan tujuannya (section, email, telepon, atau situs luar).
 
+## Tampilan
+
+Hasil build pada lebar desktop, dari menu bar sampai footer:
+
+![Beranda Harvard Replica pada lebar desktop: hero bergambar, strip statistik, kartu Start here, section about dan news, lalu footer](docs/screenshots/review-desktop.png)
+
+
+
 ## Stack
 
 | Bagian | Dipakai |
