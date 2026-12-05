@@ -36,7 +36,7 @@ Versi statis dari `dist/` diterbitkan lewat **GitHub Pages**, jadi bisa dibuka t
 
 Aktifkan sekali di GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Setelah itu setiap `git push` ke `main` otomatis build dan menerbitkan ulang (workflow ada di `.github/workflows/deploy-pages.yml`).
 
-Menerbitkan manual tanpa GitHub Pages juga bisa: jalankan `npm run build`, lalu unggah isi folder `dist/` ke hosting statis apa pun. Berkas `site/worker.mjs` dan `sites.manifest.json` disiapkan untuk itu (worker hanya meneruskan request ke `env.ASSETS`).
+Menerbitkan manual tanpa GitHub Pages juga bisa: jalankan `npm run build`, lalu unggah isi folder `dist/` ke hosting statis apa pun.
 
 ## Menjalankan
 
