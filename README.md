@@ -143,17 +143,17 @@ Aturan CSS non-utility hanya tiga: blok `@theme`, `body` (warna dasar + antialia
 
 ### Ukuran gambar
 
-Gambar dikompres ulang ke WebP (kualitas 0,75–0,78) dan foto berita diturunkan ke lebar 900 px karena di layar hanya tampil ±400 px:
+Gambar dikompres ulang ke WebP. Hero dipertahankan pada lebar aslinya (1392 px) karena tampil selebar layar; foto berita diturunkan ke lebar 900 px karena di layar hanya tampil ±400 px:
 
 | Berkas | Sebelum | Sesudah |
 | --- | --- | --- |
-| `campus-hero.webp` (dulu `.jpg`, 1392×752) | 236 KB | 135 KB (1200×648) |
+| `campus-hero.webp` (dulu `.jpg`, 1392×752) | 236 KB | 188 KB (1392×752) |
 | `news-research.webp` | 113 KB | 49 KB (900×669) |
 | `news-library.webp` | 171 KB | 77 KB (900×669) |
 | `news-commencement.webp` | 153 KB | 75 KB (900×669) |
-| **Total** | **673 KB** | **336 KB (−50%)** |
+| **Total** | **673 KB** | **389 KB (−42%)** |
 
-Tiga foto berita juga memakai `loading="lazy"` dan `decoding="async"`, sedangkan hero sengaja dimuat langsung karena elemen terbesar di layar pertama (LCP).
+Tiga foto berita juga memakai `loading="lazy"` dan `decoding="async"`, sedangkan hero sengaja dimuat langsung karena elemen terbesar di layar pertama (LCP). Hero tidak diturunkan ke 1200 px: di layar 1440–1920 px gambar itu melebar penuh, sehingga lebar asli 1392 px lebih tajam dan 1200 px akan diperbesar oleh peramban.
 
 ## Lisensi
 
