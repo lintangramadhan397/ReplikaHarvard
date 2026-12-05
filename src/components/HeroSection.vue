@@ -1,5 +1,4 @@
 <script setup>
-// BASE_URL ('./') menjaga path tetap benar di root maupun di subpath hosting statis.
 const heroImage = `${import.meta.env.BASE_URL}images/campus-hero.jpg`
 </script>
 

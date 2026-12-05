@@ -2,7 +2,6 @@
 // Tidak ada halaman artikel di proyek satu halaman ini, jadi berita mengarah ke situs berita resmi.
 const newsUrl = 'https://news.harvard.edu/gazette/'
 
-// BASE_URL ('./') menjaga path tetap benar di root maupun di subpath hosting statis.
 const base = import.meta.env.BASE_URL
 
 const stories = [

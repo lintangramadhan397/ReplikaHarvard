@@ -3,8 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  // './' membuat aset tetap benar baik di root (server lokal) maupun di
-  // subpath seperti https://<user>.github.io/<repo>/
+  // './' supaya aset benar di root lokal maupun di subpath GitHub Pages
   base: './',
   plugins: [vue(), tailwindcss()],
 })
