@@ -7,6 +7,7 @@ const heroImage = `${import.meta.env.BASE_URL}images/campus-hero.webp`
     <img
       :src="heroImage"
       alt="Gedung universitas bergaya kolonial dengan halaman berumput di musim gugur"
+      fetchpriority="high"
       class="absolute inset-0 -z-10 h-full w-full object-cover"
     />
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/65 to-black/25"></div>
