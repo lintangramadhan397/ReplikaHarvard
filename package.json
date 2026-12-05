@@ -2,6 +2,9 @@
   "name": "harvard-replica",
   "private": true,
   "version": "0.0.0",
+  "description": "Replika beranda Harvard University dalam satu halaman, dibangun dengan Vue 3, Vite, dan Tailwind CSS.",
+  "author": "lintangramadhan397",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

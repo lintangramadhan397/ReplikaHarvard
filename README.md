@@ -140,3 +140,9 @@ Aturan CSS non-utility hanya tiga: blok `@theme`, `body` (warna dasar + antialia
 - `npm run build` lolos (Vue 3 + Vite 8, ±79 kB JS / ±27 kB CSS sebelum gzip).
 - Pemeriksaan di DOM hasil build (`vite preview`): semua `href="#..."` punya target, tidak ada `id` duplikat, empat kartu QuickLinks memakai CTA dan tujuan yang sesuai, dan tidak ada halaman yang menautkan ke dirinya sendiri.
 - Jarak aman anchor diukur dari `scrollMarginTop` efektif dibanding tinggi header sticky (selisih 3px di kedua breakpoint).
+
+## Lisensi
+
+Kode di repo ini memakai lisensi **MIT** (lihat berkas [`LICENSE`](LICENSE)).
+
+Lisensi itu hanya berlaku untuk kode. Gambar di `public/images/`, `public/favicon.svg`, `public/og-image.jpg`, dan `docs/screenshots/` adalah aset latihan — bukan foto, logo, atau materi resmi Harvard University.
