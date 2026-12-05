@@ -141,6 +141,20 @@ Aturan CSS non-utility hanya tiga: blok `@theme`, `body` (warna dasar + antialia
 - Pemeriksaan di DOM hasil build (`vite preview`): semua `href="#..."` punya target, tidak ada `id` duplikat, empat kartu QuickLinks memakai CTA dan tujuan yang sesuai, dan tidak ada halaman yang menautkan ke dirinya sendiri.
 - Jarak aman anchor diukur dari `scrollMarginTop` efektif dibanding tinggi header sticky (selisih 3px di kedua breakpoint).
 
+### Ukuran gambar
+
+Gambar dikompres ulang ke WebP (kualitas 0,75–0,78) dan foto berita diturunkan ke lebar 900 px karena di layar hanya tampil ±400 px:
+
+| Berkas | Sebelum | Sesudah |
+| --- | --- | --- |
+| `campus-hero.webp` (dulu `.jpg`, 1392×752) | 236 KB | 135 KB (1200×648) |
+| `news-research.webp` | 113 KB | 49 KB (900×669) |
+| `news-library.webp` | 171 KB | 77 KB (900×669) |
+| `news-commencement.webp` | 153 KB | 75 KB (900×669) |
+| **Total** | **673 KB** | **336 KB (−50%)** |
+
+Tiga foto berita juga memakai `loading="lazy"` dan `decoding="async"`, sedangkan hero sengaja dimuat langsung karena elemen terbesar di layar pertama (LCP).
+
 ## Lisensi
 
 Kode di repo ini memakai lisensi **MIT** (lihat berkas [`LICENSE`](LICENSE)).

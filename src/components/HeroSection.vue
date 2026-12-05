@@ -1,5 +1,5 @@
 <script setup>
-const heroImage = `${import.meta.env.BASE_URL}images/campus-hero.jpg`
+const heroImage = `${import.meta.env.BASE_URL}images/campus-hero.webp`
 </script>
 
 <template>
