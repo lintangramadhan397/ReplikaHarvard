@@ -4,3 +4,9 @@
 # Script Windows harus tetap CRLF agar bisa dijalankan setelah di-clone
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# Gambar biner: jangan pernah dinormalisasi line ending-nya
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
