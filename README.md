@@ -10,8 +10,6 @@ Hasil build pada lebar desktop, dari menu bar sampai footer:
 
 ![Beranda Harvard Replica pada lebar desktop: hero bergambar, strip statistik, kartu Start here, section about dan news, lalu footer](docs/screenshots/review-desktop.png)
 
-
-
 ## Stack
 
 | Bagian | Dipakai |
