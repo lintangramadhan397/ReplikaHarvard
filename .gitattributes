@@ -1,0 +1,6 @@
+# Normalisasi line ending: LF di repo untuk semua file teks
+* text=auto eol=lf
+
+# Script Windows harus tetap CRLF agar bisa dijalankan setelah di-clone
+*.bat text eol=crlf
+*.cmd text eol=crlf

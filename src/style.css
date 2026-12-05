@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson: #a51c30;
+  --color-crimson-dark: #7f1424;
+  --color-ink: #1f2328;
+  --color-parchment: #f7f4ef;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
