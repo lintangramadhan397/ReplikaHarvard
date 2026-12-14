@@ -12,7 +12,7 @@ const heroImage = `${import.meta.env.BASE_URL}images/campus-hero.webp`
     />
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/65 to-black/25"></div>
 
-    <div class="flex min-h-[560px] flex-col justify-center px-6 py-24 lg:min-h-[640px]">
+    <div class="flex min-h-[560px] flex-col justify-center px-6 pb-24 pt-32 lg:min-h-[640px] lg:pt-36">
       <p class="text-xs font-semibold uppercase tracking-[0.35em] text-white/70">
         Cambridge, Massachusetts
       </p>

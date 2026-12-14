@@ -1,87 +1,59 @@
 <script setup>
 import { ref, watch, computed, onBeforeUnmount } from 'vue'
+import { newsUrl, newsStories } from '../data/news'
+import SiteLogo from './SiteLogo.vue'
 
 const isOpen = ref(false)
 const menuButton = ref(null)
 const dialog = ref(null)
+
+const searchOpen = ref(false)
+const query = ref('')
+const searchButton = ref(null)
+const searchInput = ref(null)
 
 const sections = [
   {
     id: 'academics',
     label: 'Academics',
     blurb: 'Belajar di Harvard bisa terjadi untuk setiap jenis pembelajar, di setiap tahap kehidupan.',
-    links: [
-      { label: 'Degree Programs', href: '#academics' },
-      { label: 'Professional and Lifelong Learning', href: '#academics' },
-      { label: 'Harvard Online', href: '#academics' },
-      { label: 'Harvard Schools', href: '#academics' },
-    ],
+    links: ['Degree Programs', 'Professional and Lifelong Learning', 'Harvard Online', 'Harvard Schools'],
   },
   {
     id: 'campus-life',
     label: 'Campus',
     blurb: 'Ruang belajar, laboratorium, dan 400+ organisasi mahasiswa di sepanjang Sungai Charles.',
-    links: [
-      { label: 'Housing & Residential Life', href: '#campus-life' },
-      { label: 'Student Organizations', href: '#campus-life' },
-      { label: 'Athletics', href: '#campus-life' },
-      { label: 'Museums & Libraries', href: '#campus-life' },
-    ],
+    links: ['Housing & Residential Life', 'Student Organizations', 'Athletics', 'Museums & Libraries'],
   },
   {
     id: 'research',
     label: 'In Focus',
     blurb: 'Ratusan pusat riset yang menghubungkan laboratorium dengan kebijakan publik.',
-    links: [
-      { label: 'Research Centers', href: '#research' },
-      { label: 'Innovation Labs', href: '#research' },
-      { label: 'Faculty Directory', href: '#research' },
-      { label: 'Publications', href: '#news' },
-    ],
+    links: ['Research Centers', 'Innovation Labs', 'Faculty Directory', 'Publications'],
   },
   {
     id: 'visit',
     label: 'Visit',
     blurb: 'Tur kampus gratis setiap hari kerja, terbuka untuk umum dan calon mahasiswa.',
-    links: [
-      { label: 'Plan Your Visit', href: '#visit' },
-      { label: 'Campus Tours', href: '#visit' },
-      { label: 'Directions & Parking', href: '#visit' },
-      { label: 'Virtual Tour', href: '#visit' },
-    ],
+    links: ['Plan Your Visit', 'Campus Tours', 'Directions & Parking', 'Virtual Tour'],
   },
   {
     id: 'about',
     label: 'About',
     blurb: 'Sejarah sejak 1636, kepemimpinan, dan nilai yang menjaga Harvard sampai hari ini.',
-    links: [
-      { label: 'History', href: '#about' },
-      { label: 'Leadership', href: '#about' },
-      { label: 'Careers', href: '#about' },
-      { label: 'Contact Us', href: '#about' },
-    ],
+    links: ['History', 'Leadership', 'Careers', 'Contact Us'],
   },
   {
     id: 'admissions',
     label: 'Admissions',
     blurb: 'Program sarjana, pascasarjana, dan profesional dengan proses seleksi menyeluruh.',
-    links: [
-      { label: 'First-Year Applicants', href: '#admissions' },
-      { label: 'Transfer Students', href: '#admissions' },
-      { label: 'International Students', href: '#admissions' },
-      { label: 'Financial Aid', href: '#admissions' },
-    ],
+    links: ['First-Year Applicants', 'Transfer Students', 'International Students', 'Financial Aid'],
   },
   {
     id: 'news',
     label: 'News',
     blurb: 'Kabar terbaru dari kampus, riset, dan kehidupan mahasiswa Harvard.',
-    links: [
-      { label: 'Latest Stories', href: '#news' },
-      { label: 'Research News', href: '#news' },
-      { label: 'Campus Announcements', href: '#news' },
-      { label: 'Media Relations', href: '#news' },
-    ],
+    links: ['Latest Stories', 'Research News', 'Campus Announcements', 'Media Relations'],
   },
 ]
 
@@ -98,9 +70,52 @@ const quickLinks = [
 const activeId = ref(sections[0].id)
 const activeSection = computed(() => sections.find((section) => section.id === activeId.value))
 
+// Hasil pencarian: bagian menu dan judul berita yang cocok dengan kata kunci.
+const searchResults = computed(() => {
+  const keyword = query.value.trim().toLowerCase()
+  if (!keyword) return []
+
+  const hit = (text) => text.toLowerCase().includes(keyword)
+
+  const sectionHits = sections
+    .filter((section) => [section.label, section.blurb, ...section.links].some(hit))
+    .map((section) => ({ label: section.label, href: `#${section.id}`, kind: 'Bagian', external: false }))
+
+  const storyHits = newsStories
+    .filter((story) => hit(story.title))
+    .map((story) => ({ label: story.title, href: newsUrl, kind: 'Berita', external: true }))
+
+  return [...sectionHits, ...storyHits]
+})
+
+function openMenu() {
+  closeSearch()
+  isOpen.value = true
+}
+
 function closeMenu() {
   isOpen.value = false
 }
+
+function closeAll() {
+  closeSearch()
+  closeMenu()
+}
+
+function closeSearch() {
+  searchOpen.value = false
+  query.value = ''
+}
+
+// Fokus pindah ke kolom pencarian saat dibuka, kembali ke tombol Search saat ditutup.
+watch(
+  searchOpen,
+  (open) => {
+    const target = open ? searchInput.value : searchButton.value
+    target?.focus({ preventScroll: true })
+  },
+  { flush: 'post' },
+)
 
 // Satu tempat untuk semua efek samping saat menu dibuka atau ditutup:
 // kunci gulir halaman, lalu pindahkan fokus ke panel atau kembali ke tombol Menu.
@@ -139,62 +154,110 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 shadow-sm">
-    <!-- Utility bar -->
-    <div class="hidden bg-ink px-6 py-2 text-center text-xs tracking-wide text-white/50 md:block">
-      Cambridge, Massachusetts &middot; Established 1636
-    </div>
-
-    <!-- Main bar -->
-    <div class="relative z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div class="flex items-center justify-between gap-6 px-6 py-4">
-        <a href="#top" class="flex items-center gap-3" @click="closeMenu">
-          <span
-            class="grid h-11 w-11 place-items-center bg-crimson font-display text-2xl font-bold text-white"
-          >
-            H
-          </span>
-          <span class="leading-none">
-            <span class="block font-display text-xl font-bold tracking-[0.2em] text-ink">
-              HARVARD
-            </span>
-            <span class="mt-1 block text-[10px] font-medium uppercase tracking-[0.35em] text-slate-500">
-              University
-            </span>
-          </span>
+  <header class="absolute inset-x-0 top-0 z-50 text-white">
+    <div class="flex min-h-[72px] items-stretch justify-between gap-4">
+      <!-- Logo + pengumuman -->
+      <div class="flex min-w-0 items-center gap-6 px-4 sm:px-6 lg:gap-8 lg:px-10">
+        <a href="#top" class="flex items-center gap-3" @click="closeAll">
+          <SiteLogo />
         </a>
 
-        <div class="flex items-center gap-3">
-          <a
-            href="mailto:admissions@harvard.edu"
-            class="hidden bg-crimson px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-crimson-dark sm:block"
-            @click="closeMenu"
-          >
-            Apply
-          </a>
-
-          <button
-            ref="menuButton"
-            type="button"
-            class="flex items-center gap-2 border border-slate-300 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-crimson hover:text-crimson"
-            aria-controls="primary-menu"
-            :aria-expanded="isOpen"
-            @click="isOpen = true"
-          >
-            <span class="uppercase tracking-[0.15em]">Menu</span>
-            <svg
-              class="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-            >
-              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
-            </svg>
-          </button>
-        </div>
+        <a
+          href="#news"
+          class="hidden items-center gap-3 text-sm text-white/90 transition-colors hover:text-white md:flex"
+        >
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" aria-hidden="true"></span>
+          Pelajari langkah hukum kami untuk melindungi mahasiswa dan peneliti
+        </a>
       </div>
+
+      <!-- Tombol di kanan: blok gelap terpisah -->
+      <div class="flex shrink-0 items-stretch divide-x divide-white/10 text-sm">
+        <button
+          ref="searchButton"
+          type="button"
+          class="flex items-center gap-3 bg-[#141414] px-4 transition-colors hover:bg-black sm:px-5 lg:px-6"
+          aria-controls="site-search"
+          :aria-expanded="searchOpen"
+          @click="searchOpen = !searchOpen"
+        >
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M16.5 16.5L21 21" stroke-linecap="round" />
+          </svg>
+          <span class="hidden sm:inline">Search</span>
+        </button>
+
+        <button
+          ref="menuButton"
+          type="button"
+          class="flex items-center gap-3 bg-[#141414] px-4 transition-colors hover:bg-black sm:px-5 lg:px-6"
+          aria-controls="primary-menu"
+          :aria-expanded="isOpen"
+          @click="openMenu"
+        >
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Kolom pencarian -->
+    <div
+      v-if="searchOpen"
+      id="site-search"
+      class="absolute inset-x-0 top-full border-t border-white/10 bg-[#0b0b0c] px-4 py-4 shadow-2xl sm:inset-x-auto sm:right-0 sm:w-[26rem] sm:px-6"
+      @keydown.escape="closeSearch"
+    >
+      <label for="site-search-input" class="sr-only">Cari bagian menu atau berita</label>
+      <input
+        id="site-search-input"
+        ref="searchInput"
+        v-model="query"
+        type="search"
+        placeholder="Cari bagian atau berita"
+        autocomplete="off"
+        class="w-full border-b border-white/25 bg-transparent px-1 py-2 text-sm text-white placeholder:text-white/40 focus:border-white focus:outline-none"
+      />
+
+      <p v-if="!query.trim()" class="mt-3 text-xs text-white/50">
+        Ketik nama bagian menu atau judul berita.
+      </p>
+      <p v-else-if="!searchResults.length" class="mt-3 text-xs text-white/50">
+        Tidak ada hasil untuk "{{ query.trim() }}".
+      </p>
+      <ul v-else class="mt-3 max-h-[60vh] space-y-1 overflow-y-auto">
+        <li v-for="result in searchResults" :key="result.kind + result.label">
+          <a
+            :href="result.href"
+            :target="result.external ? '_blank' : undefined"
+            :rel="result.external ? 'noopener' : undefined"
+            class="flex items-start justify-between gap-4 px-1 py-2 text-sm leading-snug text-white/85 transition-colors hover:bg-white/5 hover:text-white"
+            @click="closeSearch"
+          >
+            <span>{{ result.label }}</span>
+            <span class="mt-0.5 shrink-0 text-[10px] uppercase tracking-[0.2em] text-white/40">
+              {{ result.kind }}
+            </span>
+          </a>
+        </li>
+      </ul>
     </div>
 
     <!-- Menu layar penuh -->
@@ -212,18 +275,8 @@ onBeforeUnmount(() => {
       >
         <!-- Bar atas -->
         <div class="flex shrink-0 items-center justify-between gap-6 px-6 py-5 sm:px-10">
-          <a href="#top" class="flex items-center gap-3" @click="closeMenu">
-            <span
-              class="grid h-10 w-10 place-items-center bg-crimson font-display text-xl font-bold text-white"
-            >
-              H
-            </span>
-            <span class="leading-none">
-              <span class="block font-display text-lg font-bold tracking-[0.2em]">HARVARD</span>
-              <span class="mt-1 block text-[10px] uppercase tracking-[0.35em] text-white/50">
-                University
-              </span>
-            </span>
+          <a href="#top" class="flex items-center gap-3" @click="closeAll">
+            <SiteLogo />
           </a>
 
           <button
@@ -255,7 +308,7 @@ onBeforeUnmount(() => {
           <div class="grid h-full lg:grid-cols-[minmax(0,0.38fr)_1px_minmax(0,1fr)]">
             <!-- Daftar bagian -->
             <nav
-              class="flex flex-col gap-1 px-6 pb-10 pt-4 sm:px-10 lg:h-full lg:overflow-y-auto lg:pt-10"
+              class="flex flex-col gap-1 px-6 pb-8 pt-4 sm:px-10 lg:h-full lg:overflow-y-auto lg:pb-10 lg:pt-10"
               aria-label="Bagian"
             >
               <button
@@ -276,7 +329,7 @@ onBeforeUnmount(() => {
             <div class="hidden bg-white/15 lg:block" aria-hidden="true"></div>
 
             <!-- Detail bagian aktif -->
-            <div class="px-6 pb-12 pt-8 sm:px-10 lg:h-full lg:overflow-y-auto lg:py-16 lg:pl-16 lg:pr-12">
+            <div class="px-6 pb-10 pt-6 sm:px-10 lg:h-full lg:overflow-y-auto lg:py-16 lg:pl-16 lg:pr-12">
               <div :key="activeSection.id" class="menu-detail max-w-xl">
                 <a
                   :href="`#${activeSection.id}`"
@@ -301,13 +354,13 @@ onBeforeUnmount(() => {
                 </p>
 
                 <ul class="mt-8 space-y-4 sm:mt-10">
-                  <li v-for="link in activeSection.links" :key="link.label">
+                  <li v-for="link in activeSection.links" :key="link">
                     <a
-                      :href="link.href"
+                      :href="`#${activeSection.id}`"
                       class="group flex w-fit items-baseline gap-2 text-base font-semibold leading-snug text-white/95 transition-colors hover:text-crimson"
                       @click="closeMenu"
                     >
-                      {{ link.label }}
+                      {{ link }}
                       <svg
                         class="h-3.5 w-3.5 shrink-0 self-center text-white/50 transition-transform duration-300 group-hover:translate-x-1"
                         viewBox="0 0 24 24"
@@ -327,8 +380,8 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Bar bawah -->
-        <div class="shrink-0 border-t border-white/15 px-6 py-4 sm:px-10">
-          <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-sm font-semibold">
+        <div class="shrink-0 border-t border-white/15 px-6 py-3.5 sm:px-10 lg:py-4">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold sm:text-sm lg:gap-x-7">
             <span class="flex items-center gap-2 text-white/45">
               Quick Links
               <svg
